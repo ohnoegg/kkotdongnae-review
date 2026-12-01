@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf9f6">
+  <title>리뷰 생성 현황 · 꽃동네</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="frame masthead-inner">
+      <a class="brand" href="#overview" aria-label="꽃동네 리뷰 분석 홈">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        꽃동네
+      </a>
+      <span class="brand-divider"></span><span class="brand-area">리뷰 분석</span>
+      <nav aria-label="페이지 메뉴">
+        <a href="#overview">생성 현황</a><a href="#reviews">리뷰 탐색</a><a href="#tokens">토큰 사용량</a>
+      </nav>
+    </div>
+  </header>
+  <main class="frame">
+    <section id="overview" aria-labelledby="overview-title">
+      <div class="intro">
+        <div><h1 id="overview-title">리뷰 생성 현황</h1><p id="last-update" class="muted">작업 큐를 읽는 중입니다.</p></div>
+        <div class="actions">
+          <label class="auto"><input type="checkbox" id="auto-refresh" checked><span class="switch" aria-hidden="true"></span>30초 자동 갱신</label>
+          <button class="refresh" id="refresh" type="button"><span class="refresh-icon" aria-hidden="true">↻</span>새로고침</button>
+        </div>
+      </div>
+      <p class="notice" id="notice" role="status" hidden></p>
+      <div class="overview-grid">
+        <article class="hero">
+          <div class="botanical" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h2>누적 채택 리뷰</h2>
+          <p class="hero-number"><strong id="accepted">—</strong><span>건</span></p>
+          <div class="goal-label"><span id="target">목표 100만 건</span><strong id="progress-text">—</strong></div>
+          <progress id="progress" aria-label="목표 달성률" max="100" value="0"></progress>
+        </article>
+        <article class="panel screening">
+          <h2>검수 현황</h2>
+          <div class="screen-values">
+            <div><p class="metric-label">누적 채택률</p><p class="metric" id="acceptance">—</p></div>
+            <div><p class="metric-label">중복 제외</p><p class="metric"><strong id="rejected">—</strong><small>건</small></p></div>
+          </div>
+          <p class="queue-status"><span>작성 중 <b id="writing">—</b>묶음</span><span>검수 대기 <b id="waiting">—</b>묶음</span></p>
+        </article>
+      </div>
+    </section>
+    <div class="charts-grid">
+      <section class="panel chart-panel" aria-labelledby="rating-title">
+        <div class="panel-head"><h2 id="rating-title">별점 분포</h2><span class="muted small">채택 리뷰 기준</span></div>
+        <div class="bars rating-bars" id="rating-chart"><p class="muted">집계 중…</p></div>
+      </section>
+      <section class="panel chart-panel" aria-labelledby="keyword-title">
+        <div class="panel-head"><h2 id="keyword-title">선택 키워드</h2><button class="text-button" id="more-tags" type="button" aria-expanded="false" disabled>전체 보기</button></div>
+        <div class="bars keyword-bars" id="keyword-chart"><p class="muted">집계 중…</p></div>
+        <p class="footnote">리뷰 한 건에 여러 키워드를 선택할 수 있습니다.</p>
+      </section>
+    </div>
+    <div class="lower-grid">
+      <section class="panel review-panel" id="reviews" aria-labelledby="reviews-title">
+        <div class="panel-head">
+          <div><h2 id="reviews-title">채택 리뷰 탐색</h2><p class="muted small">최근 채택 순</p></div>
+          <label class="select-wrap"><span class="sr-only">표시할 별점</span><select id="rating-filter" disabled><option value="">전체 별점</option><option value="5">5점</option><option value="4">4점</option><option value="3">3점</option><option value="2">2점</option><option value="1">1점</option></select></label>
+        </div>
+        <div class="review-list" id="review-list" aria-live="polite"><p class="muted empty">리뷰를 불러오는 중입니다.</p></div>
+        <div class="pagination"><span id="page-number" class="small muted">1페이지</span><div><button id="prev-page" type="button" disabled>이전</button><button id="next-page" type="button" disabled>다음</button></div></div>
+      </section>
+      <section class="panel token-panel" id="tokens" aria-labelledby="tokens-title">
+        <div class="panel-head"><h2 id="tokens-title">Codex 토큰 사용량</h2></div>
+        <p class="metric-label">계측된 총 토큰</p>
+        <p class="token-total" id="token-total">—</p>
+        <dl class="token-ledger">
+          <div><dt>입력 토큰</dt><dd id="token-input">—</dd></div>
+          <div class="subset"><dt>캐시 입력</dt><dd id="token-cached">—</dd></div>
+          <div><dt>출력 토큰</dt><dd id="token-output">—</dd></div>
+          <div class="subset"><dt>추론 출력</dt><dd id="token-reasoning">—</dd></div>
+        </dl>
+        <p class="token-coverage" id="token-coverage">사용량 기록을 확인하는 중입니다.</p>
+        <p class="footnote">총 토큰은 입력과 출력의 합계입니다. 캐시 입력과 추론 출력은 각각의 합계에 포함됩니다.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
